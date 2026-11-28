@@ -1,0 +1,9 @@
+{
+  "name": "FOOT PRÉDICT",
+  "short_name": "FOOT PRÉDICT",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6faf7",
+  "theme_color": "#13834b",
+  "description": "Analyses et pronostics football"
+}
