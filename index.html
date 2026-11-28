@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13834b">
+  <meta name="description" content="FOOT PRÉDICT — analyses, statistiques et pronostics football.">
+  <title>FOOT PRÉDICT</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    :root{--green:#13834b;--green2:#0c6539;--lime:#e8f6ee;--ink:#15251c;--muted:#68786f;--line:#e1ebe5;--paper:#f6faf7;--white:#fff;--gold:#d8a83e}
+    *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    button,input{font:inherit} button{cursor:pointer}
+    .top{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+    .wrap{max-width:1100px;margin:auto;padding:0 18px}
+    .nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.3px;color:var(--green2);font-size:19px}
+    .ball{width:38px;height:38px;border-radius:12px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:21px}
+    .navlinks{display:flex;gap:8px;align-items:center}.navlinks button,.menu button{border:0;background:transparent;padding:9px 12px;border-radius:10px;color:#42544a;font-weight:650}
+    .navlinks button.active,.navlinks button:hover{background:var(--lime);color:var(--green2)}
+    .btn{border:0;border-radius:12px;background:var(--green);color:#fff;font-weight:750;padding:11px 16px}
+    .btn:hover{background:var(--green2)}.btn.light{background:var(--lime);color:var(--green2)}.btn.outline{background:#fff;color:var(--green);border:1px solid #b9d9c6}
+    .hero{margin:24px auto 18px;background:linear-gradient(120deg,#0c6539,#13834b 60%,#2a9b60);color:white;border-radius:24px;padding:30px;display:grid;grid-template-columns:1.5fr .8fr;gap:20px;align-items:center;overflow:hidden}
+    .eyebrow{font-size:12px;letter-spacing:1.3px;text-transform:uppercase;color:#d3f2df;font-weight:800}
+    h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:10px 0}
+    .hero p{color:#e4f5eb;max-width:570px;margin:0 0 20px}
+    .hero-card{background:#ffffff18;border:1px solid #ffffff35;border-radius:18px;padding:20px}
+    .hero-card strong{font-size:27px;display:block}.hero-card small{color:#e2f3e8}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:28px 0 14px}
+    h2{font-size:22px;margin:0}.muted{color:var(--muted)}.filters{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{border:1px solid var(--line);background:#fff;color:#53645a;border-radius:999px;padding:7px 12px;font-size:13px}
+    .chip.active{background:var(--lime);border-color:#b9d9c6;color:var(--green2);font-weight:750}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 4px 14px #173c2410}
+    .card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .tag{background:var(--lime);color:var(--green2);font-size:11px;font-weight:800;padding:5px 8px;border-radius:999px}
+    .teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:18px 0;text-align:center}
+    .team{font-weight:800}.team span{display:block;font-size:12px;color:var(--muted);font-weight:500}
+    .vs{font-size:12px;color:#9aa79f;font-weight:800}
+    .prediction{background:#f7faf8;border:1px dashed #c9d9ce;border-radius:12px;padding:11px;margin:12px 0}
+    .prediction b{color:var(--green2)}.prediction small{display:block;color:var(--muted)}
+    .stats{display:flex;gap:18px;color:var(--muted);font-size:12px}
+    .two{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+    .vip{background:#fff;border:1px solid #ead9a9;background:linear-gradient(145deg,#fff,#fffaf0);border-radius:18px;padding:20px}
+    .vip .crown{font-size:26px}.vip h3{margin:5px 0}.vip p{color:#6f6753}
+    .price{font-size:26px;font-weight:900;color:#795b12}
+    .notice{border-left:4px solid var(--gold);background:#fffaf0;padding:12px 14px;border-radius:8px;color:#695a35;font-size:13px;margin-top:16px}
+    .page{display:none}.page.active{display:block}
+    .form{max-width:560px;margin:28px auto}.field{display:grid;gap:6px;margin:13px 0}.field input{border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff}
+    .footer{padding:28px 0 40px;color:#819087;font-size:12px;text-align:center}
+    .mobilebar{display:none}.empty{padding:25px;text-align:center;color:var(--muted)}
+    @media(max-width:760px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:23px}.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:6}.mobilebar button{border:0;background:none;color:#607067;font-size:11px;display:grid;gap:3px;justify-items:center}.mobilebar button.active{color:var(--green);font-weight:800}.wrap{padding:0 14px}.footer{padding-bottom:90px}}
+  </style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <div class="brand"><div class="ball">⚽</div> FOOT PRÉDICT</div>
+    <nav class="navlinks" aria-label="Navigation">
+      <button class="active" data-page="home">Accueil</button><button data-page="analyses">Analyses</button><button data-page="vip">Espace VIP</button><button data-page="about">À propos</button>
+    </nav>
+    <button class="btn light" data-page="account">Mon compte</button>
+  </div>
+</header>
+<main class="wrap">
+  <section id="home" class="page active">
+    <div class="hero">
+      <div><div class="eyebrow">Le football analysé avec méthode</div><h1>Les statistiques avant les intuitions.</h1>
+      <p>Retrouve des analyses de matchs, des tendances statistiques et des pronostics présentés avec leurs risques et leurs limites.</p>
+      <button class="btn" data-page="analyses">Voir les analyses</button></div>
+      <div class="hero-card"><div class="eyebrow">FOOT PRÉDICT</div><strong>Analyse • Discipline • Transparence</strong><small>Les pronostics sont des estimations, jamais des garanties de résultat.</small></div>
+    </div>
+    <div class="section-head"><div><h2>À la une</h2><div class="muted">Exemples de présentation — données de démonstration</div></div><button class="btn outline" data-page="analyses">Toutes les analyses</button></div>
+    <div class="grid">
+      <article class="card"><div class="card-top"><span class="tag">DÉMO</span><span class="muted">Football</span></div><div class="teams"><div class="team">Équipe A<span>Domicile</span></div><div class="vs">VS</div><div class="team">Équipe B<span>Extérieur</span></div></div><div class="prediction"><b>Analyse à venir</b><small>Les statistiques seront ajoutées par l'administrateur.</small></div><div class="stats"><span>📊 Forme : à renseigner</span><span>⚠️ Risque : à évaluer</span></div></article>
+      <article class="card"><div class="card-top"><span class="tag">DÉMO</span><span class="muted">Football</span></div><div class="teams"><div class="team">Club C<span>Domicile</span></div><div class="vs">VS</div><div class="team">Club D<span>Extérieur</span></div></div><div class="prediction"><b>Analyse à venir</b><small>Aucune cote ni donnée réelle affichée.</small></div><div class="stats"><span>📊 Statistiques : à renseigner</span><span>⚠️ Risque : à évaluer</span></div></article>
+      <article class="card"><div class="card-top"><span class="tag">DÉMO</span><span class="muted">Football</span></div><div class="teams"><div class="team">Sélection E<span>Domicile</span></div><div class="vs">VS</div><div class="team">Sélection F<span>Extérieur</span></div></div><div class="prediction"><b>Analyse à venir</b><small>Exemple de carte de pronostic.</small></div><div class="stats"><span>📊 Données : à renseigner</span><span>⚠️ Pas de garantie</span></div></article>
+    </div>
+    <div class="notice">Les exemples affichés sont fictifs et servent uniquement à montrer la mise en page. Ils ne correspondent pas à des rencontres réelles ni à des conseils de mise.</div>
+  </section>
+
+  <section id="analyses" class="page">
+    <div class="section-head"><div><h2>Analyses & pronostics</h2><div class="muted">Des informations claires, avec niveau de risque et justification.</div></div></div>
+    <div class="filters"><button class="chip active">Tous</button><button class="chip">Aujourd'hui</button><button class="chip">Demain</button><button class="chip">Ligues</button></div>
+    <div class="card empty"><div style="font-size:30px">📊</div><b>Les analyses arrivent bientôt</b><p>Les matchs, statistiques et pronostics réels seront publiés depuis le tableau d'administration après configuration des sources de données.</p></div>
+  </section>
+
+  <section id="vip" class="page">
+    <div class="section-head"><div><h2>Espace VIP</h2><div class="muted">Accès aux contenus premium de FOOT PRÉDICT.</div></div></div>
+    <div class="two">
+      <div class="vip"><div class="crown">👑</div><h3>Abonnement VIP</h3><p>Accède aux analyses premium, aux statistiques détaillées et aux explications des sélections.</p><div class="price">Tarif à définir</div><p>Durée et prix à confirmer avant l'ouverture des paiements.</p><button class="btn" id="vipBtn">Être informé du lancement</button></div>
+      <div class="card"><h3>Ce qui sera inclus</h3><p>✓ Analyses détaillées</p><p>✓ Statistiques utiles</p><p>✓ Justification et niveau de risque</p><p>✓ Historique des publications</p><div class="notice">Aucun paiement n'est activé dans cette version de démonstration. Les paiements seront intégrés après validation du compte marchand et tests de sécurité.</div></div>
+    </div>
+  </section>
+
+  <section id="about" class="page">
+    <div class="section-head"><div><h2>À propos de FOOT PRÉDICT</h2><div class="muted">Un projet de plateforme d'analyses sportives.</div></div></div>
+    <div class="card"><h3>Notre approche</h3><p>FOOT PRÉDICT souhaite aider les amateurs de football à mieux lire les rencontres grâce aux statistiques, à la forme des équipes et à une présentation transparente des incertitudes.</p><h3>Notre engagement</h3><p>Nous ne promettons aucun gain. Les pronostics restent des estimations et chacun doit garder une approche responsable.</p></div>
+  </section>
+
+  <section id="account" class="page">
+    <div class="form card"><h2>Mon compte</h2><p class="muted">L'inscription et la connexion seront activées avec le serveur sécurisé dans une prochaine version.</p><div class="field"><label for="email">Adresse e-mail</label><input id="email" type="email" placeholder="exemple@email.com" disabled></div><div class="field"><label for="password">Mot de passe</label><input id="password" type="password" placeholder="Disponible prochainement" disabled></div><button class="btn" disabled>Connexion bientôt disponible</button></div>
+  </section>
+</main>
+<footer class="footer wrap">© <span id="year"></span> FOOT PRÉDICT · Analyses sportives · Les pronostics ne garantissent aucun gain.</footer>
+<nav class="mobilebar" aria-label="Navigation mobile">
+  <button class="active" data-page="home"><span>⌂</span>Accueil</button><button data-page="analyses"><span>▤</span>Analyses</button><button data-page="vip"><span>♛</span>VIP</button><button data-page="account"><span>☻</span>Compte</button>
+</nav>
+<script>
+  const pages=[...document.querySelectorAll('.page')];
+  function showPage(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+  document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+  document.getElementById('year').textContent=new Date().getFullYear();
+  document.getElementById('vipBtn').addEventListener('click',()=>alert("Merci pour ton intérêt ! L'espace VIP ouvrira après la mise en place du compte et des paiements."));
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
